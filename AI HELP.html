@@ -1,0 +1,103 @@
+const API_KEY = "AIzaSyASQ4c_z70t0QNydU_QDk6lspA3UOqvhHI";
+
+// ===============================
+// MESSAGE LIMIT SYSTEM
+// ===============================
+if (!localStorage.getItem("msgCount")) {
+    localStorage.setItem("msgCount", "0");
+}
+
+// ===============================
+// AI CHAT FUNCTION
+// ===============================
+async function getAIReply(message) {
+
+    let count = parseInt(localStorage.getItem("msgCount"));
+
+    // LIMIT AFTER 20 MESSAGES
+    if (count >= 20) {
+
+        return `
+        🚀 Free AI limit completed.<br><br>
+
+        Download <span style="color:#06b6d4;font-weight:bold;">
+        JARVIS PREMIUM
+        </span> for:
+        <br><br>
+
+        ✔ Unlimited AI Chats<br>
+        ✔ Advanced Voice Assistant<br>
+        ✔ Faster Responses<br>
+        ✔ Premium HUD Features<br>
+        ✔ Smart Memory System
+        `;
+    }
+
+    // INCREASE COUNT
+    localStorage.setItem("msgCount", count + 1);
+
+    // LOADING MESSAGE
+    addMessage("JARVIS", "⚡ Thinking...");
+
+    try {
+
+        const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    contents: [
+                        {
+                            parts: [
+                                {
+                                    text:
+`
+You are JARVIS AI Assistant.
+
+Your style:
+- futuristic
+- short responses
+- smart
+- cinematic
+- cool AI tone
+
+User Message:
+${message}
+`
+                                }
+                            ]
+                        }
+                    ]
+
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        // REMOVE THINKING MESSAGE
+        const allMessages = document.querySelectorAll("#messages p");
+        if (allMessages.length > 0) {
+            allMessages[allMessages.length - 1].remove();
+        }
+
+        // AI RESPONSE
+        let aiText =
+            data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+            "⚠ AI response unavailable.";
+
+        return aiText;
+
+    } catch (error) {
+
+        console.error(error);
+
+        return "⚠ Gemini AI connection failed.";
+    }
+}

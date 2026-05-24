@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS | Abdul Manan Aziz</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;800&display=swap" rel="stylesheet">
+
+<style>
+:root { --cyan: #06b6d4; --purple: #8b5cf6; }
+* { cursor: none !important; }
+body { background-color: #010101; color: white; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+.glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+.glass:hover { border-color: var(--cyan); background: rgba(6, 182, 212, 0.03); }
+
+#custom-cursor { position: fixed; width: 10px; height: 10px; background: white; border-radius: 50%; pointer-events: none; z-index: 10000; mix-blend-mode: difference; transition: transform 0.1s; }
+
+.tab-content { display: none; opacity: 0; }
+.tab-content.active { display: block; }
+
+.nav-link { position: relative; transition: 0.3s; }
+.nav-link.active { color: var(--cyan); }
+.nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--cyan); transition: 0.3s; }
+.nav-link.active::after { width: 100%; }
+
+.grid-bg { position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(circle at center, black, transparent 80%); }
+
+.float-anim { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+</style>
+</head>
+<body>
+
+<div id="custom-cursor"></div>
+<div class="grid-bg"></div>
+<div id="bg-glow" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 blur-[180px] rounded-full pointer-events-none"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 px-10 py-6 glass border-b border-white/5 flex justify-between items-center">
+    <div class="text-xl font-black italic tracking-tighter">JARVIS<span class="text-cyan-500">.V1</span></div>
+    <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[0.2em]">
+        <button onclick="showTab('home')" class="nav-link active">Main Frame</button>
+        <button onclick="showTab('softwares')" class="nav-link">Software Hub</button>
+        <button onclick="showTab('about')" class="nav-link">Creator Profile</button>
+        <button onclick="showTab('contact')" class="nav-link">Terminal</button>
+        <button onclick="showTab('aihelp')" class="nav-link">AI HELP</button>
+    </div>
+    <button class="bg-cyan-500 text-black px-6 py-2 rounded-full text-[10px] font-black uppercase hover:scale-105 transition">Download OS</button>
+</nav>
+
+<!-- MAIN FRAME -->
+<section id="home" class="tab-content active pt-48 px-10 max-w-7xl mx-auto">
+    <div class="text-center mb-24">
+        <span class="px-4 py-1.5 glass rounded-full text-cyan-400 text-[9px] font-black tracking-[4px] uppercase border-cyan-500/20">System Online</span>
+        <h1 class="text-[12vw] font-black tracking-tighter leading-none animate-pulse mt-6">JARVIS</h1>
+        <p class="text-gray-500 max-w-xl mx-auto text-lg font-light mt-4">Multi-layered autonomous intelligence for next-gen development.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card glass p-10 rounded-[2.5rem]" data-tilt>
+            <div class="text-cyan-500 mb-6">⚡</div>
+            <h3 class="text-2xl font-bold">Latency</h3>
+            <div class="text-5xl font-black mt-4">0.002<span class="text-sm text-gray-500">ms</span></div>
+        </div>
+        <div class="card glass p-10 rounded-[2.5rem]" data-tilt>
+            <div class="text-purple-500 mb-6">🛡️</div>
+            <h3 class="text-2xl font-bold">Uptime</h3>
+            <div class="text-5xl font-black mt-4">99.9<span class="text-sm text-gray-500">%</span></div>
+        </div>
+        <div class="card glass p-10 rounded-[2.5rem]" data-tilt>
+            <div class="text-white mb-6">🌐</div>
+            <h3 class="text-2xl font-bold">Nodes</h3>
+            <div class="text-5xl font-black mt-4">402<span class="text-sm text-gray-500">+</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- SOFTWARES -->
+<section id="softwares" class="tab-content pt-48 px-10 max-w-5xl mx-auto">
+    <h2 class="text-5xl font-black mb-16 tracking-tight">VERSION <span class="text-cyan-500 italic">HISTORY</span></h2>
+    <div class="space-y-6">
+        <div class="soft-card glass p-8 rounded-[2rem] flex flex-col md:flex-row justify-between items-center gap-6" data-tilt>
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                    <h3 class="text-2xl font-bold tracking-tight">Jarvis Core V1</h3>
+                </div>
+                <p class="text-gray-500 text-sm">Main AI Engine with neural-link capabilities and 256-bit security.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-[10px] font-bold text-gray-600 uppercase">Size: 5GB</span>
+                <button class="bg-white text-black px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-cyan-500 transition">Get File</button>
+            </div>
+        </div>
+
+        <div class="soft-card glass p-8 rounded-[2rem] flex flex-col md:flex-row justify-between items-center gap-6" data-tilt>
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                    <h3 class="text-2xl font-bold tracking-tight">Ghost Protocol v2.4</h3>
+                </div>
+                <p class="text-gray-500 text-sm">Network invisibility suite and advanced proxy management.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-[10px] font-bold text-gray-600 uppercase">Size: 450MB</span>
+                <button class="bg-white text-black px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-cyan-500 transition">Get File</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="tab-content pt-48 px-10 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+        <div class="relative group">
+            <div class="absolute -inset-4 bg-cyan-500/20 blur-2xl rounded-[3rem] opacity-0 group-hover:opacity-100 transition duration-700"></div>
+            <div class="glass p-3 rounded-[3rem] relative overflow-hidden">
+                <img src="https://via.placeholder.com/600x700/050505/06b6d4?text=ABDUL+MANAN" class="rounded-[2.5rem] grayscale hover:grayscale-0 transition-all duration-700 scale-105 hover:scale-100" alt="Abdul Manan">
+            </div>
+        </div>
+        <div>
+            <h4 class="text-cyan-500 font-bold tracking-[5px] uppercase text-xs mb-4">Lead Developer</h4>
+            <h2 class="text-7xl font-black mb-6 tracking-tighter">ABDUL MANAN <br> AZIZ</h2>
+            <p class="text-gray-400 text-xl font-light leading-relaxed mb-10">
+                A 16-year-old student, designer, and programmer pushing the boundaries of Web Development. Specialized in building immersive digital interfaces.
+            </p>
+            <div class="space-y-8">
+                <div class="skill-bar">
+                    <div class="flex justify-between text-[10px] font-black uppercase tracking-widest mb-3"><span>Web Development</span><span>95%</span></div>
+                    <div class="h-[2px] w-full bg-white/10"><div class="h-full bg-cyan-500 shadow-[0_0_10px_#06b6d4]" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="flex justify-between text-[10px] font-black uppercase tracking-widest mb-3"><span>Graphics Design</span><span>90%</span></div>
+                    <div class="h-[2px] w-full bg-white/10"><div class="h-full bg-purple-500 shadow-[0_0_10px_#8b5cf6]" style="width: 90%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="tab-content pt-48 px-10 max-w-4xl mx-auto">
+    <div class="glass p-16 rounded-[3rem] relative overflow-hidden">
+        <h2 class="text-5xl font-black mb-4">COMMAND <span class="text-cyan-500 italic">CENTER</span></h2>
+        <p class="text-gray-500 mb-12 uppercase text-[10px] font-bold tracking-widest">Send feedback or inquiries directly to the core.</p>
+        <form class="space-y-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input type="text" placeholder="Identity" class="bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-cyan-500 outline-none transition w-full">
+                <input type="email" placeholder="Email Source" class="bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-cyan-500 outline-none transition w-full">
+            </div>
+            <textarea rows="5" placeholder="Enter System Message..." class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-cyan-500 outline-none transition"></textarea>
+            <button class="w-full bg-white text-black font-black py-5 rounded-2xl uppercase tracking-[4px] text-xs hover:bg-cyan-500 transition-all active:scale-95">Execute Transmission</button>
+        </form>
+    </div>
+</section>
+
+<!-- AI HELP -->
+<section id="aihelp" class="tab-content pt-48 px-10 max-w-4xl mx-auto">
+    <h1 class="text-5xl font-black text-cyan-400 uppercase tracking-widest text-center mb-8">AI HELP</h1>
+    <p class="text-gray-400 text-center mb-6">
+        Ask JARVIS anything. Type your question or speak using the microphone below.
+    </p>
+    <div id="chat-container" class="flex items-center mb-4">
+        <input type="text" id="userInput" placeholder="Type your question..." class="flex-1 bg-white/5 text-white px-4 py-2 rounded-full outline-none border border-white/20 focus:border-cyan-500 transition"/>
+        <button id="sendBtn" class="ml-3 bg-cyan-500 text-black px-6 py-2 rounded-full font-bold uppercase tracking-wide hover:scale-105 transition">Send</button>
+        <div id="micBtn" title="Click to speak. Double-click to mute/unmute." class="ml-3 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center cursor-pointer select-none">🎤</div>
+    </div>
+    <div id="messages" class="glass p-6 rounded-2xl h-64 overflow-y-auto bg-white/5 text-sm"></div>
+</section>
+
+<script>
+const cursor = document.getElementById('custom-cursor');
+document.addEventListener('mousemove', e => gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 }));
+
+function showTab(tabId){
+    const currentTab = document.querySelector('.tab-content.active');
+    const nextTab = document.getElementById(tabId);
+    const links = document.querySelectorAll('.nav-link');
+    if(currentTab.id === tabId) return;
+    links.forEach(link=>{ link.classList.remove('active'); if(link.getAttribute('onclick').includes(tabId)) link.classList.add('active'); });
+    gsap.to(currentTab, { opacity: 0, y:-20, duration:0.4, onComplete: ()=>{
+        currentTab.classList.remove('active'); nextTab.classList.add('active');
+        gsap.fromTo(nextTab, {opacity:0, y:30}, {opacity:1, y:0, duration:0.8, ease:"power4.out"});
+        if(tabId==='softwares') gsap.from(".soft-card",{opacity:0,x:-50,stagger:0.2,duration:0.6,ease:"back.out(1.7)"});
+        if(tabId==='about') gsap.from(".skill-bar",{width:0,opacity:0,stagger:0.3,duration:1.5,ease:"expo.out"});
+    }});
+}
+
+window.onload = ()=>{
+    gsap.to(".tab-content.active",{opacity:1,duration:1});
+    VanillaTilt.init(document.querySelectorAll(".glass"), { max: 8, speed: 400, glare:true, "max-glare":0.1 });
+};
+
+// ---------------- AI HELP ----------------
+const messagesEl = document.getElementById('messages');
+const userInput = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const micBtn = document.getElementById('micBtn');
+let speechActive = true;
+let recognition;
+
+function addMessage(who,text){ messagesEl.innerHTML += `<p><b>${who}:</b> ${text}</p>`; messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+async function getAIReply(msg){ return "🤖 JARVIS says: "+msg.split('').reverse().join(''); }
+
+function speak(text){ if(!speechActive) return; const utter = new SpeechSynthesisUtterance(text); utter.voice = speechSynthesis.getVoices().find(v=>v.name.includes("Female")) || speechSynthesis.getVoices()[0]; utter.rate=1;utter.pitch=1; window.speechSynthesis.speak(utter); }
+
+sendBtn.addEventListener('click', async ()=>{
+    const msg = userInput.value.trim(); if(!msg) return;
+    addMessage("You",msg); userInput.value="";
+    const reply = await getAIReply(msg);
+    addMessage("AI",reply); speak(reply);
+});
+
+if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+    recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-US"; recognition.interimResults=false;
+    recognition.onresult=async e=>{
+        const spoken = e.results[0][0].transcript;
+        addMessage("You (voice)",spoken);
+        const reply = await getAIReply(spoken);
+        addMessage("AI",reply);
+        speak(reply);
+    };
+} else { micBtn.style.background="gray"; micBtn.title="Speech Recognition not supported"; }
+
+micBtn.addEventListener('click',()=>{ if(recognition) recognition.start(); });
+micBtn.addEventListener('dblclick',()=>{ speechActive=!speechActive; micBtn.style.background = speechActive ? 'blue' : 'gray'; });
+</script>
+
+</body>
+</html>
